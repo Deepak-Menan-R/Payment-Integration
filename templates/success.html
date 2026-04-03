@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Payment Successful</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 48px 40px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+    .checkmark {
+      width: 80px; height: 80px;
+      background: #e6f4ea;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 24px;
+    }
+    h2 { font-size: 24px; color: #137333; margin-bottom: 10px; }
+    p  { font-size: 14px; color: #666; margin-bottom: 24px; }
+    .info-box {
+      background: #f7faff;
+      border: 1px solid #d6e6ff;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .info-row:last-child { border: none; }
+    .info-row .label { color: #888; }
+    .info-row .value { font-weight: 600; color: #1a1a2e; word-break: break-all; text-align: right; max-width: 60%; }
+    .btn-row { display: flex; gap: 10px; }
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-primary { background: #3395ff; color: #fff; border: none; }
+    .btn-secondary { background: #f0f4f8; color: #1a1a2e; border: 1px solid #dde3ea; }
+    .btn:hover { opacity: 0.88; }
+
+    .security-note {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="checkmark">✅</div>
+    <h2>Payment Successful!</h2>
+    <p>Your payment has been verified and recorded in the database. The signature check passed — this is real.</p>
+
+    <div class="info-box">
+      <div class="info-row">
+        <span class="label">Payment ID</span>
+        <span class="value">{{ payment_id or "—" }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Order ID</span>
+        <span class="value">{{ order_id or "—" }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Status</span>
+        <span class="value" style="color:#137333;">✓ CAPTURED</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Verification</span>
+        <span class="value" style="color:#137333;">HMAC-SHA256 ✓</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a href="/" class="btn btn-secondary">← Pay Again</a>
+      <a href="/orders" class="btn btn-primary">View DB Records</a>
+    </div>
+
+    <p class="security-note">🔐 Payment verified using HMAC-SHA256 signature on the backend. Frontend callback was NOT trusted.</p>
+  </div>
+</body>
+</html>
