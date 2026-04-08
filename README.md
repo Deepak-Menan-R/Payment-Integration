@@ -1,6 +1,6 @@
 # Razorpay Flask Payment Integration
 
-A simple learning project to demonstrate Razorpay payment flow in Flask without using the official Razorpay SDK. Uses direct API requests with `requests`, a SQLite backend via `Flask-SQLAlchemy`, and basic webhook handling.
+A simple learning project to demonstrate Razorpay payment flow in Flask without using the official Razorpay SDK. Uses direct API requests with `requests`, a SQLite backend via `Flask-SQLAlchemy`, and basic webhook handling. 
 
 ## Features
 
